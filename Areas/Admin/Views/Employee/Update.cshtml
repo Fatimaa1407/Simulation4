@@ -1,0 +1,41 @@
+﻿@using Simulation4.Areas.Admin.ViewModels.Employee
+@using Simulation4.Models
+@model UpdateEmployeeVM
+
+<div>
+    <h2>Update employee</h2>
+    <form asp-controller="Employee" asp-action="Update" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Name</label>
+            <input asp-for="Name" type="text" class="form-control" id="exampleInputEmail1">
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Surname</label>
+            <input asp-for="Surname" type="text" class="form-control" id="exampleInputEmail1">
+            <span class="text-danger" asp-validation-for="Surname"></span>
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Description</label>
+            <input asp-for="Description" type="text" class="form-control" id="exampleInputEmail1">
+            <span class="text-danger" asp-validation-for="Description"></span>
+        </div>
+        <div class="mb-3 form-check">
+            <select asp-for="PositionId" class="form-select" aria-label="Default select example">
+                <option selected disabled>Select Position</option>
+                @foreach (Position position in ViewBag.Positions)
+                {
+                        
+                    <option value="@position.Id">@position.Name</option>
+                }
+                <span class="text-danger" asp-validation-for="PositionId"></span>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="ImageFile" class="form-label">Select Image</label>
+            <input asp-for="ImageFile" type="file" class="form-control" id="ImageFile">
+            <span class="text-danger" asp-validation-for="ImageFile"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
