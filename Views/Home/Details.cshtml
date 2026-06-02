@@ -1,0 +1,17 @@
+﻿@using Simulation4.Models
+@model Employee
+
+<div>
+    <div>
+        <img height="200px" width="200px" src="~/uploads/members/@Model.ImageUrl" />
+    </div>
+    <div>
+        <h2>@Model.Name</h2>
+    </div>
+    <div>
+        <h2>@Model.Surname</h2>
+    </div>
+    <div>
+        <p>@Model.Position.Name</p>
+    </div>
+</div>
